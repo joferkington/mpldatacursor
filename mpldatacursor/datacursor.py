@@ -447,7 +447,10 @@ class DataCursor(object):
 
         # Place the annotation in the figure instead of the axes so that it
         # doesn't get hidden behind other subplots (zorder won't fix that).
-        ax.figure.texts.append(ax.texts.pop())
+        annotation.remove()
+        annotation.set_figure(ax.figure)
+        annotation.axes = ax
+        ax.figure.texts.append(annotation)
 
         # Create a draggable annotation box, if required.
         if self.draggable:
